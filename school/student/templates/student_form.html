@@ -1,0 +1,7 @@
+<h2>{% if student %}Edit{% else %}Add{% endif %} Student</h2>
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="name" value="{{ student.name|default:'' }}" placeholder="Name">
+  <input type="number" name="marks" value="{{ student.marks|default:'' }}" placeholder="Marks">
+  <button type="submit">Save</button>
+</form>
